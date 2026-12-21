@@ -145,6 +145,7 @@
         const ADMIN_EMAIL = "aounplatfom@gmail.com";
         let allVolunteers = [];
         let allRequests = [];
+        let connectedAdminEmail = "";
 
         function renderVolunteers() {
             const skill = document.getElementById("vol-skill-filter").value;
@@ -217,7 +218,7 @@
                 mapLink.target = "_blank";
                 mapLink.rel = "noopener";
                 mapLink.className = "btn btn-sm btn-outline-primary";
-                mapLink.textContent = "الخريطة";
+                mapLink.textContent = I18n.t("الخريطة");
                 tr.children[3].append(mapLink);
 
                 const sel = document.createElement("select");
@@ -249,19 +250,29 @@
         document.getElementById("req-status-filter").addEventListener("change", renderRequests);
         document.getElementById("vol-skill-filter").addEventListener("change", renderVolunteers);
 
+        document.addEventListener("languagechange", () => {
+            if (connectedAdminEmail) {
+                const status = document.getElementById("admin-status");
+                I18n.setText(status, I18n.t("متصل كأدمن: ") + connectedAdminEmail, false);
+            }
+            renderVolunteers();
+            renderRequests();
+        });
+
         Aoun.auth.onAuthStateChanged(async user => {
             const status = document.getElementById("admin-status");
             const content = document.getElementById("admin-content");
+            connectedAdminEmail = "";
 
             if (!user) {
                 content.hidden = true;
-                status.textContent = "يرجى تسجيل الدخول بحساب الأدمن أولاً من صفحة تسجيل / دخول.";
+                I18n.setText(status, "يرجى تسجيل الدخول بحساب الأدمن أولاً من صفحة تسجيل / دخول.");
                 return;
             }
 
             if (user.email !== ADMIN_EMAIL) {
                 content.hidden = true;
-                status.textContent = "هذا الحساب لا يملك صلاحية الأدمن. سجّل الدخول بحساب الأدمن.";
+                I18n.setText(status, "هذا الحساب لا يملك صلاحية الأدمن. سجّل الدخول بحساب الأدمن.");
                 Aoun.message("غير مصرح لك بالوصول إلى لوحة الأدمن.", true);
                 return;
             }
@@ -274,7 +285,8 @@
                 allVolunteers = volSnap.docs.map(d => ({ id: d.id, ...d.data() }));
                 allRequests = reqSnap.docs.map(d => ({ id: d.id, ...d.data() }));
 
-                status.textContent = "متصل كأدمن: " + user.email;
+                connectedAdminEmail = user.email;
+                I18n.setText(status, I18n.t("متصل كأدمن: ") + user.email, false);
                 content.hidden = false;
 
                 document.getElementById("volunteers-count").textContent = allVolunteers.length;
@@ -285,7 +297,7 @@
                 renderRequests();
             } catch (error) {
                 content.hidden = true;
-                status.textContent = "تعذر تحميل البيانات. تأكد من نشر قواعد Firestore.";
+                I18n.setText(status, "تعذر تحميل البيانات. تأكد من نشر قواعد Firestore.");
                 Aoun.message(Aoun.errorText(error), true);
             }
         });
