@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>الحساب | عون</title>
+  <link id="bootstrap-style" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <div class="wrap nav-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/aoun-logo.jpeg" onerror="if(!this.dataset.f){this.dataset.f='1';this.src='../assets/aoun-logo.jpeg';}" alt="">عون · AOUN</a>
+      <nav aria-label="التنقل الرئيسي">
+        <a href="index.html">الرئيسية</a>
+        <a href="dashboard.html">حسابي</a>
+        <a href="guide.html">تعليمات الكوارث</a>
+        <a href="auth.html" aria-current="page">تسجيل / دخول</a>
+      </nav>
+      <div class="language-control">
+        <label for="language">اللغة</label>
+        <select id="language" class="form-select" aria-label="اللغة">
+          <option value="tr" lang="tr" selected>Türkçe</option>
+          <option value="ar" lang="ar">العربية</option>
+          <option value="en" lang="en">English</option>
+          <option value="ru" lang="ru">Русский</option>
+          <option value="hi" lang="hi">हिन्दी</option>
+          <option value="es" lang="es">Español</option>
+          <option value="pt" lang="pt">Português</option>
+          <option value="de" lang="de">Deutsch</option>
+          <option value="fr" lang="fr">Français</option>
+          <option value="ur" lang="ur">اردو</option>
+          <option value="it" lang="it">Italiano</option>
+          <option value="ja" lang="ja">日本語</option>
+          <option value="zh" lang="zh">中文 (简体)</option>
+          <option value="ko" lang="ko">한국어</option>
+          <option value="id" lang="id">Bahasa Indonesia</option>
+        </select>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="page-heading">
+      <p class="eyebrow">انضم إلى عون</p>
+      <h1>كل مساعدة تبدأ بخطوة</h1>
+      <p class="muted">اختر تسجيل الدخول أو إنشاء حساب جديد، ثم حدد صفة الحساب للمتابعة.</p>
+    </div>
+    <p id="mode" class="notice"></p>
+    <div id="message" class="message" role="status" aria-live="polite"></div>
+
+    <div class="row justify-content-center">
+      <div class="col-lg-9">
+        <section class="panel">
+          <!-- الخطوة 1: زران رئيسيان متساويان: تسجيل الدخول | إنشاء حساب جديد -->
+          <div class="auth-primary-actions" role="tablist">
+            <button type="button" class="auth-action-btn active" id="tab-login">تسجيل الدخول</button>
+            <button type="button" class="auth-action-btn" id="tab-register">إنشاء حساب جديد</button>
+          </div>
+
+          <!-- الخطوة 2أ: مربعا الاختيار عند الضغط على (تسجيل الدخول) -> متطوع / متضرر فقط بدون أيقونات -->
+          <div id="login-role-boxes" class="role-subpanel">
+            <p class="subpanel-hint">تسجيل الدخول كـ:</p>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <button type="button" class="mini-role-card active" data-mode="login" data-role="volunteer">
+                  <strong>تسجيل الدخول كمتطوع</strong>
+                  <span class="mini-role-desc">متابعة المهام الميدانية وملف التطوع</span>
+                </button>
+              </div>
+              <div class="col-md-6">
+                <button type="button" class="mini-role-card urgent-card" data-mode="login" data-role="requester">
+                  <strong>تسجيل الدخول كمتضرر</strong>
+                  <span class="mini-role-desc">طلب مساعدة ومتابعة حالة الطلب</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- الخطوة 2ب: مربعا الاختيار عند الضغط على (إنشاء حساب جديد) -> متطوع / متضرر فقط بدون أيقونات -->
+          <div id="register-role-boxes" class="role-subpanel" hidden>
+            <p class="subpanel-hint">اختر نوع الحساب الجديد:</p>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <button type="button" class="mini-role-card active" data-mode="register" data-role="volunteer">
+                  <strong>إنشاء حساب كمتطوع</strong>
+                  <span class="mini-role-desc">تسجيل بياناتك ومهاراتك لتقديم العون</span>
+                </button>
+              </div>
+              <div class="col-md-6">
+                <button type="button" class="mini-role-card urgent-card" data-mode="register" data-role="requester">
+                  <strong>إنشاء حساب كمتضرر</strong>
+                  <span class="mini-role-desc">تسجيل سريع لطلب المساعدة وقت الطوارئ</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <hr class="my-4">
+
+          <!-- الخطوة 3: نموذج البيانات المطابق للخيار المحدد -->
+          <h2 id="auth-heading">تسجيل الدخول كمتطوع</h2>
+          <div id="saved-accounts-box" class="saved-accounts-bar" hidden>
+            <div class="small fw-bold mb-1">الحسابات المحفوظة مسبقاً (انقر لتعبئة البيانات تلقائياً):</div>
+            <div id="saved-accounts-list" class="d-flex flex-wrap gap-2"></div>
+          </div>
+
+          <form id="auth-form" novalidate>
+            <input type="hidden" id="account-role" name="role" value="volunteer">
+            <input type="hidden" id="auth-mode" name="authMode" value="login">
+
+            <label class="form-label" for="email">البريد الإلكتروني</label>
+            <input class="form-control" id="email" name="email" type="email" autocomplete="email" required maxlength="254" dir="ltr">
+
+            <label class="form-label" for="password">كلمة المرور</label>
+            <input class="form-control" id="password" name="password" type="password" minlength="8" autocomplete="current-password" required>
+            <p id="pw-rules-hint" class="pw-hint-box">يجب أن تتكون كلمة المرور من 8 أحرف على الأقل، وتحتوي على حرف كبير (A-Z)، وحرف صغير (a-z)، ورمز خاص مثل ($#).</p>
+
+
+            <!-- حقل رقم التواصل يظهر عند اختيار: إنشاء حساب كمتضرر -->
+            <div id="requester-register-fields" class="mt-2" hidden>
+              <label class="form-label" for="req-phone">رقم التواصل</label>
+              <div class="phone-picker-wrap" id="req-phone-picker">
+                <div class="phone-combo-box">
+                  <input type="hidden" id="req-phone-code" name="reqPhoneCode" value="+90">
+                  <button type="button" class="country-code-btn" aria-label="مفتاح الدولة">🇹🇷 TR +90 ▾</button>
+                  <input class="form-control phone-number-input" id="req-phone" name="reqPhone" type="tel" inputmode="numeric" maxlength="18" dir="ltr" placeholder="5xx xxx xx xx">
+                </div>
+                <div class="country-code-popover" hidden>
+                  <input type="search" class="form-control form-control-sm country-search-input" placeholder="ابحث باسم الدولة أو المفتاح (+90)...">
+                  <div class="country-table-scroll">
+                    <table class="country-code-table">
+                      <tbody class="country-code-tbody"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- حقول المتطوع تظهر فقط عند اختيار: إنشاء حساب كمتطوع -->
+            <div id="volunteer-register-fields" class="volunteer-extra-box" hidden>
+              <h3 class="h5 mb-3">بيانات المتطوع ومهاراته</h3>
+
+              <label class="form-label" for="reg-fullName">الاسم الكامل</label>
+              <input class="form-control" id="reg-fullName" name="fullName" maxlength="80" placeholder="أدخل اسمك الكامل">
+
+              <div class="row g-2">
+                <div class="col-md-6">
+                  <label class="form-label" for="reg-phone">رقم التواصل</label>
+                  <div class="phone-picker-wrap" id="reg-phone-picker">
+                    <div class="phone-combo-box">
+                      <input type="hidden" id="reg-phone-code" name="phoneCode" value="+90">
+                      <button type="button" class="country-code-btn" aria-label="مفتاح الدولة">🇹🇷 TR +90 ▾</button>
+                      <input class="form-control phone-number-input" id="reg-phone" name="phone" type="tel" inputmode="numeric" maxlength="18" dir="ltr" placeholder="5xx xxx xx xx">
+                    </div>
+                    <div class="country-code-popover" hidden>
+                      <input type="search" class="form-control form-control-sm country-search-input" placeholder="ابحث باسم الدولة أو المفتاح (+90)...">
+                      <div class="country-table-scroll">
+                        <table class="country-code-table">
+                          <tbody class="country-code-tbody"></tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="reg-education">المستوى التعليمي</label>
+                  <select class="form-select" id="reg-education" name="educationLevel">
+                    <option value="primary">تعليم ابتدائي / أساسي</option>
+                    <option value="high_school">ثانوي</option>
+                    <option value="bachelor" selected>جامعي / بكالوريوس</option>
+                    <option value="postgraduate">دراسات عليا (ماجستير / دكتوراه)</option>
+                    <option value="vocational">معهد مهني / تقني</option>
+                    <option value="other">أخرى</option>
+                  </select>
+                </div>
+              </div>
+
+              <div id="reg-edu-blocked-msg" class="eligibility-alert-box" hidden>
+                أنت غير مؤهل للتطوع بسبب المستوى التعليمي المختار.
+              </div>
+
+              <div id="vol-below-edu-fields">
+              <div class="row g-2">
+                <div class="col-md-6">
+                  <label class="form-label" for="reg-study-status">الحالة الجامعية / الدراسية</label>
+                  <select class="form-select" id="reg-study-status" name="studyStatus">
+                    <option value="enrolled" selected>طالب جامعي حالياً</option>
+                    <option value="graduated">متخرج من الجامعة</option>
+                    <option value="no_university">لم يدرس الجامعة</option>
+                    <option value="no_high_school">لم يدرس الثانوية</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" id="reg-university-label" for="reg-university">الجامعة</label>
+                  <input class="form-control" id="reg-university" name="university" maxlength="100" placeholder="مثال: جامعة سيفاس جمهوريات">
+                </div>
+              </div>
+
+              <div id="reg-workplace-wrap" class="mt-2" hidden>
+                <label class="form-label" for="reg-workplace">مكان العمل / المهنة</label>
+                <input class="form-control" id="reg-workplace" name="workplace" maxlength="120" placeholder="مثال: مهندس في شركة / لا أعمل حالياً">
+                <div id="reg-grad-work-notice" class="eligibility-alert-box" hidden></div>
+              </div>
+
+              <div id="reg-study-status-notice" class="eligibility-alert-box" hidden></div>
+
+              <div class="row g-2 align-items-end">
+                <div class="col-12 col-md-6">
+                  <label class="form-label" for="reg-birth-date">تاريخ الميلاد</label>
+                  <input class="form-control" id="reg-birth-date" name="birthDate" type="date" dir="ltr" max="2026-12-27">
+                </div>
+                <div class="col-12 col-md-6">
+                  <label class="form-label" for="reg-major">التخصص</label>
+                  <input class="form-control" id="reg-major" name="major" maxlength="100" placeholder="مثال: هندسة الحاسوب">
+                </div>
+              </div>
+              <div id="reg-age-warning" class="eligibility-alert-box" hidden></div>
+
+              <label class="form-label">المهارات التي تتقنها (اختر حتى 3 مهارات كحد أقصى)</label>
+              <div class="skills-grid" id="reg-skills-group">
+                <label class="skill-chip"><input type="checkbox" name="skills" value="food_aid" checked> <span>توزيع الغذاء والمواد الإغاثية</span></label>
+                <label class="skill-chip"><input type="checkbox" name="skills" value="logistics"> <span>الدعم اللوجستي والنقل</span></label>
+                <label class="skill-chip"><input type="checkbox" name="skills" value="translation"> <span>الترجمة والتواصل</span></label>
+                <label class="skill-chip"><input type="checkbox" name="skills" value="first_aid"> <span>الإسعافات الأولية والدعم الطبي</span></label>
+                <label class="skill-chip"><input type="checkbox" name="skills" value="search_rescue"> <span>البحث والإنقاذ الميداني</span></label>
+                <label class="skill-chip"><input type="checkbox" name="skills" value="shelter"> <span>الإيواء وتجهيز الخيام</span></label>
+                <label class="skill-chip"><input type="checkbox" name="skills" value="water_hygiene"> <span>المياه والنظافة الصحية</span></label>
+                <label class="skill-chip"><input type="checkbox" name="skills" value="psychosocial"> <span>الدعم النفسي والاجتماعي</span></label>
+                <label class="skill-chip"><input type="checkbox" name="skills" value="technical_debris"> <span>الدعم الفني وإزالة الأنقاض</span></label>
+                <label class="skill-chip"><input type="checkbox" name="skills" value="vulnerable_care"> <span>رعاية الأطفال وكبار السن</span></label>
+                <label class="skill-chip"><input type="checkbox" name="skills" value="other" id="reg-skill-other-cb"> <span>أخرى</span></label>
+              </div>
+              <div id="reg-skills-limit-msg" class="eligibility-alert-box" hidden>يمكنك اختيار 3 مهارات كحد أقصى.</div>
+              <div id="reg-other-skill-wrap" class="mt-2" hidden>
+                <label class="form-label" for="reg-other-skill-note">ملاحظة المهارات الأخرى (إن وجدت)</label>
+                <input class="form-control" id="reg-other-skill-note" name="otherSkillNote" maxlength="160" placeholder="مثال: إسعافات أولية أو ترجمة ميدانية">
+              </div>
+              <div id="reg-eligibility-warning" class="eligibility-alert-box" hidden>
+                تنبيه الأهلية: هذا الملف غير مؤهل ليصبح من ضمن المتطوعين الميدانيين بسبب المستوى التعليمي أو اختيار مهارات غير معتمدة.
+              </div>
+              </div>
+            </div>
+
+            <div id="terms-consent-wrap" class="form-check mt-3" hidden>
+              <input class="form-check-input" type="checkbox" id="terms-agree-cb" name="termsAgree">
+              <label class="form-check-label" for="terms-agree-cb">
+                <span>قرأت وفهمت وأوافق على</span>
+                <button type="button" id="open-terms-modal-btn" class="terms-link-btn">الشروط والأحكام</button>
+              </label>
+            </div>
+
+            <div class="form-check mt-3">
+              <input class="form-check-input" type="checkbox" id="save-credentials-opt" checked>
+              <label class="form-check-label" for="save-credentials-opt">حفظ بيانات الدخول (البريد وكلمة المرور) لسهولة الدخول لاحقاً</label>
+            </div>
+
+            <div class="actions">
+              <button class="btn btn-primary" type="submit" id="btn-auth-submit">تسجيل الدخول</button>
+              <button class="btn btn-link" type="button" id="reset-password">نسيت كلمة المرور</button>
+            </div>
+          </form>
+          <p class="muted mt-3 mb-0">لا نطلب رقم الهوية أو وثائق شخصية في هذه النسخة.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- نافذة الشروط والأحكام المنبثقة -->
+  <div id="terms-modal" class="aoun-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="terms-modal-title" hidden>
+    <div class="aoun-modal-card">
+      <div class="aoun-modal-header">
+        <h3 id="terms-modal-title">الشروط والأحكام</h3>
+        <button type="button" id="close-terms-modal-x" class="aoun-modal-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="aoun-modal-body">
+        <ol id="terms-modal-list"></ol>
+      </div>
+      <div class="aoun-modal-footer">
+        <button type="button" id="close-terms-modal-btn" class="btn btn-outline-primary btn-sm">إغلاق</button>
+        <button type="button" id="accept-terms-modal-btn" class="btn btn-primary btn-sm">أوافق على الشروط</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="wrap">عون · تنسيق الجهود التطوعية | نموذج طلابي أولي، غير تابع لأي جهة إغاثية.</div>
+  </footer>
+  <script src="js/translations.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/firebase-service.js"></script>
+  <script src="js/country-codes.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>
